@@ -38,6 +38,15 @@ PODCAST_EP1 = {
 # Newest first is not required; the script sorts by date.
 POSTS = [
     {
+        "slug": "sas-posit-ai-decisions",
+        "title": "SAS, Posit and AI: what pharma teams need to decide",
+        "date": "2026-12-09",
+        "summary": "What the SAS and Posit partnership means for running R alongside SAS, and the three decisions teams need to agree on for AI-assisted programming.",
+        "cover": "sas-posit-ai-decisions",
+        "cover_alt": "SAS, Posit and AI: what pharma teams need to decide, with SAS, R, Python and Posit logos",
+        "keywords": ["SAS", "Posit", "R", "Python", "statistical computing environment", "AI-assisted programming", "clinical programming"],
+    },
+    {
         "slug": "introducing-r-alongside-sas",
         "title": "Introducing R Alongside SAS: Managing Change and Validation in Pharma",
         "date": "2026-11-18",
@@ -165,11 +174,17 @@ def build_post(p):
         "headline": p["title"],
         "description": p["summary"],
         "datePublished": p["date"],
+        "dateModified": p.get("updated", p["date"]),
         "url": url,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "inLanguage": "en-GB",
         "image": cover_url(p),
         "author": {"@type": "Organization", "name": "Coadun", "url": f"{SITE}/"},
-        "publisher": {"@type": "Organization", "name": "Coadun", "url": f"{SITE}/"},
+        "publisher": {"@type": "Organization", "name": "Coadun", "url": f"{SITE}/",
+                      "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/img/favicon.png"}},
     }
+    if p.get("keywords"):
+        ld["keywords"] = ", ".join(p["keywords"])
     if p.get("video"):
         ld["video"] = p["video"]
     out = os.path.join(ROOT, "blog", p["slug"])
@@ -238,10 +253,27 @@ def build_sitemap(posts):
         f.write(s)
 
 
+def build_llms(posts):
+    """Keep a "## Blog" section in llms.txt listing every post, above "## Contact"."""
+    path = os.path.join(ROOT, "llms.txt")
+    s = open(path).read()
+    s = re.sub(r"## Blog\n.*?(?=\n## |\Z)", "", s, flags=re.S).rstrip("\n") + "\n"
+    lines = "\n".join(f"- [{p['title']}]({SITE}/blog/{p['slug']}/) ({p['date']}): {p['summary']}" for p in posts)
+    block = f"## Blog\n\n{lines}\n"
+    if "\n## Contact" in s:
+        s = s.replace("\n## Contact", f"\n{block}\n## Contact", 1)
+    else:
+        s += f"\n{block}"
+    s = re.sub(r"\n{3,}", "\n\n", s)
+    with open(path, "w") as f:
+        f.write(s)
+
+
 if __name__ == "__main__":
     posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
     for p in posts:
         build_post(p)
     build_index(posts)
     build_sitemap(posts)
+    build_llms(posts)
     print(f"Built {len(posts)} posts")
