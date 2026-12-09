@@ -48,6 +48,12 @@ Together they provide the combined skillset that organisations typically lack in
 - **Governed AI in an SCE**: AI assistants (for example, for code generation, controlled terminology look-ups and QC support) made available inside the governed statistical computing environment, rather than set up ad hoc on individual laptops. Coadun does not sell an AI product; it builds the environment that makes AI use consistent and controllable.
 - **Open source adoption in pharma**: The shift from proprietary tools (primarily SAS) to R, Python and the Posit ecosystem for statistical analysis and reporting in regulated industries.
 
+## Blog
+
+- [SAS, Posit and AI: what pharma teams need to decide](https://coadun.net/blog/sas-posit-ai-decisions/) (2026-12-09): What the SAS and Posit partnership means for running R alongside SAS, and the three decisions teams need to agree on for AI-assisted programming.
+- [Introducing R Alongside SAS: Managing Change and Validation in Pharma](https://coadun.net/blog/introducing-r-alongside-sas/) (2026-11-18): Key points from the first episode of The Coadun Podcast: why pharma built its own software, why a fixed SAS switch-off date backfires, and how to avoid over-validating.
+- [Why Jumping Rivers and Achieve Intelligence built Coadun to modernise statistical computing environments](https://coadun.net/blog/why-we-built-coadun/) (2026-10-29): Why harmonising a pharma SCE needs both enterprise architecture and open-source depth, how Coadun's three phases work, and who we work with.
+
 ## Contact
 
 - Website: https://coadun.net/
